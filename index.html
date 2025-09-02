@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KPOP Merch & Jastip - Toko Online Terpercaya</title>
+    <meta name="description" content="Toko online terpercaya untuk merch K-Pop dan layanan jastip dari Korea. Dapatkan produk original dengan harga terbaik!">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-star"></i>
+                <span>KPOP Merch & Jastip</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#catalog">Katalog</a></li>
+                <li><a href="#jastip">Jastip</a></li>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn-cart" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="btn-mobile-menu" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Selamat Datang di Dunia K-Pop!</h1>
+            <p class="hero-subtitle">Dapatkan merch original favorit idol K-Pop kamu dengan harga terbaik. Layanan jastip terpercaya dari Korea langsung ke Indonesia.</p>
+            <div class="hero-buttons">
+                <a href="#catalog" class="btn btn-primary">Lihat Katalog</a>
+                <a href="#jastip" class="btn btn-secondary">Layanan Jastip</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="floating-elements">
+                <div class="floating-item" data-speed="2">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="floating-item" data-speed="1.5">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="floating-item" data-speed="3">
+                    <i class="fas fa-music"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Mengapa Memilih Kami?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Pengiriman Cepat</h3>
+                    <p>Barang sampai dalam 3-7 hari kerja dengan tracking real-time</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>100% Original</h3>
+                    <p>Semua produk original dari brand resmi Korea</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Layanan 24/7</h3>
+                    <p>Customer service siap membantu kapan saja</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Garansi Aman</h3>
+                    <p>Jaminan uang kembali jika ada masalah</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="catalog" class="catalog">
+        <div class="container">
+            <h2 class="section-title">Katalog Produk</h2>
+            <p class="section-subtitle">Jelajahi koleksi merch K-Pop terbaru dan terlengkap</p>
+            
+            <!-- Catalog Navigation -->
+            <div class="catalog-nav">
+                <button class="catalog-filter active" data-category="all">Semua</button>
+                <button class="catalog-filter" data-category="albums">Album</button>
+                <button class="catalog-filter" data-category="photocards">Photocards</button>
+                <button class="catalog-filter" data-category="clothing">Pakaian</button>
+                <button class="catalog-filter" data-category="accessories">Aksesoris</button>
+            </div>
+
+            <!-- Flipbook Catalog -->
+            <div class="flipbook-container">
+                <div class="flipbook" id="flipbook">
+                    <!-- Flipbook pages will be generated by JavaScript -->
+                </div>
+                <div class="flipbook-controls">
+                    <button class="control-btn" id="prevPage">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <span class="page-info">
+                        <span id="currentPage">1</span> / <span id="totalPages">1</span>
+                    </span>
+                    <button class="control-btn" id="nextPage">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jastip Section -->
+    <section id="jastip" class="jastip">
+        <div class="container">
+            <h2 class="section-title">Layanan Jastip</h2>
+            <p class="section-subtitle">Ingin barang spesifik yang tidak ada di katalog? Kami siap bantu jastip!</p>
+            
+            <div class="jastip-content">
+                <div class="jastip-info">
+                    <h3>Bagaimana Cara Jastip?</h3>
+                    <div class="jastip-steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Kirim Link Produk</h4>
+                                <p>Kirim link produk yang ingin kamu beli dari website Korea</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Kami Cek Harga</h4>
+                                <p>Kami akan cek harga dan ongkos kirim dari Korea</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Konfirmasi & Bayar</h4>
+                                <p>Setelah deal, lakukan pembayaran dan kami belikan</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>Barang Dikirim</h4>
+                                <p>Barang akan dikirim langsung dari Korea ke Indonesia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="jastip-form">
+                    <h3>Formulir Jastip</h3>
+                    <form id="jastipForm">
+                        <div class="form-group">
+                            <label for="productLink">Link Produk</label>
+                            <input type="url" id="productLink" name="productLink" required placeholder="https://...">
+                        </div>
+                        <div class="form-group">
+                            <label for="productName">Nama Produk</label>
+                            <input type="text" id="productName" name="productName" required placeholder="Nama produk yang diinginkan">
+                        </div>
+                        <div class="form-group">
+                            <label for="customerName">Nama Lengkap</label>
+                            <input type="text" id="customerName" name="customerName" required placeholder="Nama lengkap kamu">
+                        </div>
+                        <div class="form-group">
+                            <label for="customerPhone">Nomor WhatsApp</label>
+                            <input type="tel" id="customerPhone" name="customerPhone" required placeholder="08123456789">
+                        </div>
+                        <div class="form-group">
+                            <label for="customerAddress">Alamat Lengkap</label>
+                            <textarea id="customerAddress" name="customerAddress" required placeholder="Alamat lengkap untuk pengiriman"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Kirim Permintaan Jastip</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">Tentang Kami</h2>
+                    <p>KPOP Merch & Jastip adalah toko online terpercaya yang berkomitmen memberikan pengalaman berbelanja terbaik untuk para K-Pop lovers di Indonesia.</p>
+                    <p>Dengan pengalaman lebih dari 5 tahun di industri K-Pop, kami telah melayani ribuan pelanggan puas dan membangun kepercayaan sebagai partner terpercaya untuk merch K-Pop original.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <h3>5000+</h3>
+                            <p>Pelanggan Puas</p>
+                        </div>
+                        <div class="stat">
+                            <h3>1000+</h3>
+                            <p>Produk Tersedia</p>
+                        </div>
+                        <div class="stat">
+                            <h3>5+</h3>
+                            <p>Tahun Pengalaman</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="image-placeholder">
+                        <i class="fas fa-store"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Hubungi Kami</h2>
+            <p class="section-subtitle">Ada pertanyaan? Jangan ragu untuk menghubungi kami</p>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>WhatsApp</h4>
+                            <p>+62 812-3456-7890</p>
+                            <a href="https://wa.me/6281234567890" class="btn btn-whatsapp">Chat WhatsApp</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Instagram</h4>
+                            <p>@kpopmerchjastip</p>
+                            <a href="https://instagram.com/kpopmerchjastip" class="btn btn-instagram">Follow Instagram</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p>info@kpopmerchjastip.com</p>
+                            <a href="mailto:info@kpopmerchjastip.com" class="btn btn-email">Kirim Email</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Kirim Pesan</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="contactName">Nama Lengkap</label>
+                            <input type="text" id="contactName" name="contactName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Email</label>
+                            <input type="email" id="contactEmail" name="contactEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactSubject">Subjek</label>
+                            <input type="text" id="contactSubject" name="contactSubject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Pesan</label>
+                            <textarea id="contactMessage" name="contactMessage" required rows="5"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>KPOP Merch & Jastip</h4>
+                    <p>Toko online terpercaya untuk merch K-Pop dan layanan jastip dari Korea.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Layanan</h4>
+                    <ul>
+                        <li><a href="#catalog">Katalog Produk</a></li>
+                        <li><a href="#jastip">Layanan Jastip</a></li>
+                        <li><a href="#about">Tentang Kami</a></li>
+                        <li><a href="#contact">Kontak</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Kategori</h4>
+                    <ul>
+                        <li><a href="#catalog" data-category="albums">Album K-Pop</a></li>
+                        <li><a href="#catalog" data-category="photocards">Photocards</a></li>
+                        <li><a href="#catalog" data-category="clothing">Pakaian</a></li>
+                        <li><a href="#catalog" data-category="accessories">Aksesoris</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Informasi</h4>
+                    <ul>
+                        <li><a href="#">Cara Berbelanja</a></li>
+                        <li><a href="#">Kebijakan Pengembalian</a></li>
+                        <li><a href="#">Syarat & Ketentuan</a></li>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 KPOP Merch & Jastip. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Keranjang Belanja</h3>
+                <button class="modal-close" id="closeCartModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="cartItems">
+                    <!-- Cart items will be populated by JavaScript -->
+                </div>
+                <div class="cart-total">
+                    <h4>Total: <span id="cartTotal">Rp 0</span></h4>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="clearCart">Kosongkan Keranjang</button>
+                <button class="btn btn-primary" id="checkout">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalProductTitle">Detail Produk</h3>
+                <button class="modal-close" id="closeProductModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="product-detail">
+                    <div class="product-image">
+                        <img id="modalProductImage" src="" alt="">
+                    </div>
+                    <div class="product-info">
+                        <h4 id="modalProductName"></h4>
+                        <p id="modalProductDescription"></p>
+                        <div class="product-price">
+                            <span id="modalProductPrice"></span>
+                        </div>
+                        <div class="product-actions">
+                            <div class="quantity-controls">
+                                <button class="qty-btn" id="decreaseQty">-</button>
+                                <input type="number" id="productQty" value="1" min="1" max="99">
+                                <button class="qty-btn" id="increaseQty">+</button>
+                            </div>
+                            <button class="btn btn-primary" id="addToCart">Tambah ke Keranjang</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+        <i class="fas fa-check-circle"></i>
+        <span id="successText">Produk berhasil ditambahkan ke keranjang!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Flipbook - KPOP Merch & Jastip</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .demo-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .flipbook-demo {
+            width: 100%;
+            height: 400px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .demo-page {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff6b9d, #6c5ce7);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .demo-controls {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .demo-btn {
+            background: #ff6b9d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .demo-btn:hover {
+            background: #6c5ce7;
+        }
+        .demo-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .page-info {
+            font-size: 1.2rem;
+            margin: 20px 0;
+            text-align: center;
+            color: #333;
+        }
+        .features-list {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .features-list h3 {
+            color: #ff6b9d;
+            margin-top: 0;
+        }
+        .features-list ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .features-list li {
+            margin: 8px 0;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <h1>🎵 Demo Flipbook Katalog K-Pop</h1>
+        <p>Ini adalah demo sederhana fitur flipbook untuk microsite e-commerce K-Pop. Coba navigasi dengan tombol atau keyboard!</p>
+        
+        <div class="flipbook-demo" id="flipbookDemo">
+            <div class="demo-page" id="page1">
+                <div>
+                    <h2>🎵 Album K-Pop</h2>
+                    <p>BTS, BLACKPINK, TWICE, EXO</p>
+                    <p>Halaman 1 dari 4</p>
+                </div>
+            </div>
+            <div class="demo-page" id="page2" style="display: none;">
+                <div>
+                    <h2>📸 Photocards</h2>
+                    <p>Jimin, Jennie, Tzuyu, Kai</p>
+                    <p>Halaman 2 dari 4</p>
+                </div>
+            </div>
+            <div class="demo-page" id="page3" style="display: none;">
+                <div>
+                    <h2>👕 Pakaian</h2>
+                    <p>Hoodie, T-Shirt, Sweater, Jacket</p>
+                    <p>Halaman 3 dari 4</p>
+                </div>
+            </div>
+            <div class="demo-page" id="page4" style="display: none;">
+                <div>
+                    <h2>💡 Aksesoris</h2>
+                    <p>Lightstick, Keychain, Phone Case</p>
+                    <p>Halaman 4 dari 4</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="demo-controls">
+            <button class="demo-btn" id="prevBtn" onclick="changePage(-1)">← Sebelumnya</button>
+            <button class="demo-btn" id="nextBtn" onclick="changePage(1)">Selanjutnya →</button>
+        </div>
+        
+        <div class="page-info">
+            Halaman <span id="currentPageNum">1</span> dari <span id="totalPages">4</span>
+        </div>
+        
+        <div class="features-list">
+            <h3>✨ Fitur Flipbook yang Tersedia:</h3>
+            <ul>
+                <li><strong>Navigasi Halaman:</strong> Tombol Previous/Next</li>
+                <li><strong>Keyboard Support:</strong> Gunakan tombol panah kiri/kanan</li>
+                <li><strong>Touch Support:</strong> Swipe kiri/kanan di mobile</li>
+                <li><strong>Page Counter:</strong> Info halaman real-time</li>
+                <li><strong>Responsive Design:</strong> Bekerja di semua device</li>
+            </ul>
+        </div>
+        
+        <div class="features-list">
+            <h3>🎯 Fitur Lengkap di Microsite:</h3>
+            <ul>
+                <li><strong>20+ Produk K-Pop:</strong> Album, Photocard, Pakaian, Aksesoris</li>
+                <li><strong>Shopping Cart:</strong> Keranjang belanja dengan localStorage</li>
+                <li><strong>Layanan Jastip:</strong> Form jastip dengan integrasi WhatsApp</li>
+                <li><strong>Responsive Design:</strong> Mobile-first approach</li>
+                <li><strong>PWA Ready:</strong> Bisa diinstall sebagai app</li>
+                <li><strong>SEO Optimized:</strong> Meta tags, sitemap, robots.txt</li>
+            </ul>
+        </div>
+        
+        <div style="text-align: center; margin: 30px 0;">
+            <a href="index.html" style="background: #ff6b9d; color: white; padding: 15px 30px; text-decoration: none; border-radius: 8px; font-weight: bold;">
+                🚀 Lihat Microsite Lengkap
+            </a>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 4;
+        
+        function showPage(pageNum) {
+            // Hide all pages
+            for (let i = 1; i <= totalPages; i++) {
+                document.getElementById(`page${i}`).style.display = 'none';
+            }
+            
+            // Show current page
+            document.getElementById(`page${pageNum}`).style.display = 'flex';
+            
+            // Update page info
+            document.getElementById('currentPageNum').textContent = pageNum;
+            
+            // Update button states
+            document.getElementById('prevBtn').disabled = pageNum === 1;
+            document.getElementById('nextBtn').disabled = pageNum === totalPages;
+        }
+        
+        function changePage(direction) {
+            const newPage = currentPage + direction;
+            
+            if (newPage >= 1 && newPage <= totalPages) {
+                currentPage = newPage;
+                showPage(currentPage);
+            }
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                changePage(-1);
+            } else if (e.key === 'ArrowRight') {
+                changePage(1);
+            }
+        });
+        
+        // Touch/swipe support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+        
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+        
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartX - touchEndX;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    // Swipe left - next page
+                    changePage(1);
+                } else {
+                    // Swipe right - previous page
+                    changePage(-1);
+                }
+            }
+        }
+        
+        // Initialize
+        showPage(1);
+        
+        // Add some fun animations
+        document.querySelectorAll('.demo-page').forEach(page => {
+            page.addEventListener('click', () => {
+                page.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    page.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+    </script>
+</body>
+</html>
